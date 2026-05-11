@@ -1,0 +1,81 @@
+#if 1  // preprocessor switch 0 = don't compile, 1 = compile
+/*
+ * STM32L152RE LED-Steuerung über HC-05 Bluetooth
+ * mit benutzerdefinierten Pins
+ * 
+ * Verbindungen:
+ * HC-05 VCC -> 5V
+ * HC-05 GND -> GND
+ * HC-05 TXD -> PB11 (STM32 RX)
+ * HC-05 RXD -> PB10 (STM32 TX)
+ * HC-05 EN/KEY -> PB12
+ * 
+ * LED -> PA5 (Eingebaute LED auf NUCLEO-Board)
+ * 
+ * Anleitung:
+ * Senden Sie '1' zum Einschalten der LED
+ * Senden Sie '0' zum Ausschalten der LED
+ */
+#include <Arduino.h>
+#include <HardwareSerial.h>
+
+// Pins für Bluetooth-Kommunikation
+#define BT_TX PB10   // STM32 TX -> HC-05 RX
+#define BT_RX PB11   // STM32 RX -> HC-05 TX
+#define BT_EN PB12   // STM32 -> EN/KEY (HIGH für AT-Modus)
+#define LED_PIN PA5  // Onboard-LED des NUCLEO-L152RE
+#define BAUD_RATE 38400 // HC-05 Standard-Baudrate
+
+HardwareSerial BTSerial(USART3); // Nutzt USART3 mit PB10/PB11
+char receivedChar;
+int newData = false;
+
+void setup() {
+// Pin-Modi festlegen
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BT_EN, OUTPUT);
+
+  digitalWrite(LED_PIN, LOW); // LED initial ausschalten
+  digitalWrite(BT_EN, LOW);  // AT-Modus deaktivieren -> Normaler Betriebsmodus
+  delay(1000); // Kurz warten
+
+  // Serielle Kommunikation mit dem Computer starten
+  Serial.begin(9600);
+
+  // Software-Serial für HC-05 initialisieren
+  BTSerial.begin(BAUD_RATE);
+
+  // Statusnachricht
+  Serial.println("STM32L152RE HC-05 Bluetooth LED Controller gestartet");
+  Serial.println("Verwenden Sie '1' zum Einschalten und '0' zum Ausschalten der LED");
+}
+
+void loop() {
+  // Prüfen, ob Daten über Bluetooth eingegangen sind
+  if (BTSerial.available() > 0) {
+    receivedChar = BTSerial.read();
+    newData = true;
+  }
+
+  // Wenn neue Daten empfangen wurden
+  if (newData) {
+    Serial.print("Empfangen: ");
+    Serial.println(receivedChar);
+
+    // LED basierend auf empfangenem Befehl steuern
+    if (receivedChar == '1') {
+      digitalWrite(LED_PIN, HIGH); // LED einschalten
+      Serial.println("LED eingeschaltet");
+      BTSerial.println("LED eingeschaltet");
+    }
+    else if (receivedChar == '0') {
+      digitalWrite(LED_PIN, LOW);  // LED ausschalten
+      Serial.println("LED ausgeschaltet");
+      BTSerial.println("LED ausgeschaltet");
+    }
+
+    newData = false; // Flag zurücksetzen
+  }
+  delay(10); // Kurze Pause zur Entlastung des Prozessors
+}
+#endif
