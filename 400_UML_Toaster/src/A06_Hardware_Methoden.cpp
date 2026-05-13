@@ -59,6 +59,11 @@ void Display::init()
     Wire.end();
 }
 
+void Display::clear()
+{
+    LC_Display.clear(); 
+}
+
 void Display::locate(int column, int row)
 {
     Wire.begin();

@@ -20,6 +20,7 @@
 
 namespace Display{
     void init();
+    void clear(); 
     void locate(int, int);
     void print(const char*, ...);
 }
