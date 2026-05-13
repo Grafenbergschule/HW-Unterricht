@@ -137,7 +137,7 @@ bool Trans_Heizen_Ausfahren::guard()
 }
 bool Trans_Heizen_Ausfahren::action()
 {
-    
+    Display::print("Guten Appetit!");
     return true;
 }
 Events Trans_Heizen_Ausfahren::getEvent()
@@ -178,7 +178,7 @@ bool Trans_Heizen_Ausfahren_Zeit::guard()
 }
 bool Trans_Heizen_Ausfahren_Zeit::action()
 {
-    
+    Display::print("Fast schwarz!");
     return true;
 }
 Events Trans_Heizen_Ausfahren_Zeit::getEvent()
