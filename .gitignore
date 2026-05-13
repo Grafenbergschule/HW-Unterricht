@@ -1,0 +1,45 @@
+# --- PlatformIO Spezifisch ---
+.pio/
+.pioenvs/
+.piolibdeps/
+.clang_complete
+.gcc-flags.json
+# Falls du die VS Code Konfiguration von PIO nicht teilen willst:
+# .vscode/
+
+# --- Betriebssysteme ---
+# Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# --- Editoren / IDEs ---
+.history/
+*.log
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# --- Binärdateien & Build-Output ---
+# Da PlatformIO alles in .pio/ baut, ist das meistens abgedeckt, 
+# aber zur Sicherheit für manuelle Builds:
+*.elf
+*.bin
+*.hex
+*.o
+*.obj
