@@ -53,7 +53,7 @@ Trans_Initialisierung_Bereit::~Trans_Initialisierung_Bereit()
 // default constructor
 Trans_Bereit_Einfahren::Trans_Bereit_Einfahren()
 {
-    ereignis = EndschalterDrinnen;
+    ereignis = EndschalterDrinnen; //falscher Taster
 }
 bool Trans_Bereit_Einfahren::guard()
 {
@@ -223,3 +223,75 @@ bool Trans_Ausfahren_Bereit::decision()
 Trans_Ausfahren_Bereit::~Trans_Ausfahren_Bereit()
 {
 }
+
+
+
+
+//=============================================================================
+// Zustandsübergangsklasse Trans_Ausfahren_Error
+//=============================================================================
+
+// default constructor
+Trans_Ausfahren_Error::Trans_Ausfahren_Error()
+{
+    ereignis = EndschalterDraussen;
+}
+bool Trans_Ausfahren_Error::guard()
+{
+
+    return true;
+}
+bool Trans_Ausfahren_Error::action()
+{
+
+    return true;
+}
+Events Trans_Ausfahren_Error::getEvent()
+{
+    return ereignis;
+}
+bool Trans_Ausfahren_Error::decision()
+{
+    return true;
+}
+
+// default destructor
+Trans_Ausfahren_Error::~Trans_Ausfahren_Error()
+{
+}
+
+
+//=============================================================================
+// Zustandsübergangsklasse Trans_Einfahren_Error
+//=============================================================================
+
+// default constructor
+Trans_Einfahren_Error::Trans_Einfahren_Error()
+{
+    ereignis = EndschalterDraussen;
+}
+bool Trans_Einfahren_Error::guard()
+{
+
+    return true;
+}
+bool Trans_Einfahren_Error::action()
+{
+
+    return true;
+}
+Events Trans_Einfahren_Error::getEvent()
+{
+    return ereignis;
+}
+bool Trans_Einfahren_Error::decision()
+{
+    return true;
+}
+
+// default destructor
+Trans_Einfahren_Error::~Trans_Einfahren_Error()
+{
+}
+
+

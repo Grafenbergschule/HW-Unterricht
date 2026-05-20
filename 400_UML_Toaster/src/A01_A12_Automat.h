@@ -53,6 +53,7 @@ private:
 	 StateEinfahren       	einfahren; // hier muss der Name des Zustands ergänzt werden
 	 StateHeizen		  	heizen;
 	 StateAusfahren		  	ausfahren;
+	 StateFehler		  	fehler;
      
 
 	State* const                initState = &initialisierung; // Erster Zustand nach Pseudo-Start-Zustand
@@ -65,6 +66,8 @@ private:
 	Trans_Heizen_Ausfahren	heizen2ausfahren;
 	Trans_Heizen_Ausfahren_Zeit heizen2ausfahrenZeit;
 	Trans_Ausfahren_Bereit	ausfahren2bereit;
+	Trans_Einfahren_Error  einfahren2error; 
+	Trans_Ausfahren_Error  ausfahren2error;
 
 	// Finite State Machine, Objekt aus StateMachine.h
 	StateMachine eineFSM;
@@ -72,15 +75,16 @@ private:
 	// Zustandsfolgetabelle für diesen Automaten
 
  
-	State2State fsmApp[6] = {
+	State2State fsmApp[8] = {
 		// currentState State*   transition	ClassTransition*					   nextState State*	altState State*
-
 		{&initialisierung   ,   &initialisierung2bereit,                              &bereit,           NULL           },
         {&bereit            ,   &bereit2einfahren,                                    &einfahren,        NULL           },
 		{&einfahren         ,   &einfahren2heizen,                                    &heizen,       	 NULL           },
 		{&heizen         	,   &heizen2ausfahren,                                    &ausfahren,        NULL           },
 		{&heizen         	,   &heizen2ausfahrenZeit,                                &ausfahren,        NULL           },
 		{&ausfahren        	,   &ausfahren2bereit,                                    &bereit,        	 NULL           },
+		{&einfahren        	,   &einfahren2error,                                     &fehler,           NULL           },
+		{&ausfahren        	,   &ausfahren2error,                                     &fehler,           NULL           }
 	};
 
 	volatile Events evQueue[EventQueueSize]; // Feld aus Event-enum, in der die einzelnen aufgetretenen Ereignisse abgelegt werden

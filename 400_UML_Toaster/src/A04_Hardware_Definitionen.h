@@ -27,6 +27,7 @@ namespace ExtInterruptPins{
 namespace LEDs
 {
     #define LED_READY   PC5
+    #define LED_ERROR   PC4
 }
 
 namespace Motor

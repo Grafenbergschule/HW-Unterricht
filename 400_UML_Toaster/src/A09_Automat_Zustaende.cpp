@@ -206,3 +206,34 @@ StateAusfahren::~StateAusfahren()
 
 }
 
+
+//=============================================================================
+// Zustandsklasse StateFehler
+//=============================================================================
+void StateFehler::entryAction() {
+   
+    LEDs::error(true); // Fehler-LED an
+}
+
+//-----------------------------------------------------------------------------
+void StateFehler::exitAction() {
+
+}
+
+//-----------------------------------------------------------------------------
+
+void StateFehler::doAction() {
+    
+}	
+
+// default constructor
+StateFehler::StateFehler()
+{
+    
+}
+// default destructor
+StateFehler::~StateFehler()
+{
+
+}
+

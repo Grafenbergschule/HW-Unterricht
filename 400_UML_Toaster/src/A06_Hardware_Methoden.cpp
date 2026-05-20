@@ -259,6 +259,12 @@ void LEDs::ready(bool OnOff)
     else digitalWrite(LED_READY,LOW); // LED aus
 }
 
+void LEDs::error(bool OnOff)
+{
+    if(OnOff == true) digitalWrite(LED_ERROR,HIGH); // Fehler-LED an
+    else digitalWrite(LED_ERROR,LOW); // Fehler-LED aus
+}
+
 //=============================================================================
 // Motor
 //=============================================================================

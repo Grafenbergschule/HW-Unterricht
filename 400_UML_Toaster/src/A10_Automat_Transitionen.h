@@ -120,4 +120,38 @@ class Trans_Ausfahren_Bereit : public Transition
 };
 
 
+class Trans_Einfahren_Error : public Transition
+{
+		// properties
+		private:
+	
+		public:
+			bool guard();
+			bool action();
+			Events getEvent();
+			bool decision();
+
+            Trans_Einfahren_Error();
+            ~Trans_Einfahren_Error();
+
+};
+
+
+class Trans_Ausfahren_Error : public Transition
+{
+		// properties
+		private:
+	
+		public:
+			bool guard();
+			bool action();
+			Events getEvent();
+			bool decision();
+
+            Trans_Ausfahren_Error();
+            ~Trans_Ausfahren_Error();
+
+};
+
+
 #endif /* APPLICATIONTRANSITIONS_H_ */

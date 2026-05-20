@@ -67,6 +67,7 @@ namespace LEDs
 {
     void init(); // LEDs initialisieren
     void ready(bool OnOff); // LED_READY an- bzw. abschalten
+    void error(bool OnOff); // Fehler-LED an- bzw. abschalten
 }
 
 namespace Motor

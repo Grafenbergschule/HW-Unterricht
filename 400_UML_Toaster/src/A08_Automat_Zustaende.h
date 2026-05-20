@@ -105,6 +105,20 @@ class StateAusfahren : public State {
     ~StateAusfahren();
 };
 
+class StateFehler : public State {
+  private:
+
+  public:
+    void entryAction();
+    void exitAction();
+    void doAction();
+
+    
+
+    StateFehler();
+    ~StateFehler();
+};
+
 
 
 
