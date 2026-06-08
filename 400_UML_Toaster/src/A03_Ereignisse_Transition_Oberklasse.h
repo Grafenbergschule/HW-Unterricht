@@ -26,6 +26,7 @@ enum Events {
 	// User Events
 	TasterStart,
 	TasterStopp,
+	TasterSoftReset,
 	EndschalterDrinnen,
 	EndschalterDraussen,
     

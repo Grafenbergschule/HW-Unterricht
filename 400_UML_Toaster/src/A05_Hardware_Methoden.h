@@ -40,6 +40,8 @@ namespace ExtInterruptPins{
     void isr_Draussen(void);
     
     
+    void isr_SoftReset(void);
+    void init_extint_SoftReset(void);
 
     void init_extint_Start(void);
     void init_extint_Stopp(void);
@@ -57,6 +59,8 @@ namespace ExtInterruptPins{
     void extint_Drinnen_enable(void);
     void extint_Drinnen_disable(void);
 
+    void extint_SoftReset_enable(void);
+    void extint_SoftReset_disable(void);
     void extint_Draussen_enable(void);
     void extint_Draussen_disable(void);
     

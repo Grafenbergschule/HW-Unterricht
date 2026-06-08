@@ -172,6 +172,38 @@ void ExtInterruptPins::extint_Stopp_disable(void)
     
 }
 
+// Taster Soft-Reset
+
+void ExtInterruptPins::init_extint_SoftReset()
+{
+    // Dies ist so zwingend notwendig! Ohne den richtigen pinMode keine stabile Funktion!
+    pinMode(S_SOFT_RESET,INPUT_PULLDOWN);
+    attachInterrupt(digitalPinToInterrupt(S_SOFT_RESET),isr_SoftReset,RISING);
+    
+}
+
+
+void ExtInterruptPins::isr_SoftReset(void)
+{
+    
+    derAutomat.sendEvent(TasterSoftReset);
+    
+}
+
+
+void ExtInterruptPins::extint_SoftReset_enable(void)
+{
+    attachInterrupt(digitalPinToInterrupt(S_SOFT_RESET),isr_SoftReset,RISING);
+    
+}
+
+void ExtInterruptPins::extint_SoftReset_disable(void)
+{
+    detachInterrupt(digitalPinToInterrupt(S_SOFT_RESET));
+    
+}
+
+
 
 // Endschalter Drinnen
 

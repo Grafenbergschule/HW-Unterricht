@@ -53,7 +53,7 @@ Trans_Initialisierung_Bereit::~Trans_Initialisierung_Bereit()
 // default constructor
 Trans_Bereit_Einfahren::Trans_Bereit_Einfahren()
 {
-    ereignis = EndschalterDrinnen; //falscher Taster
+    ereignis = EndschalterDrinnen; //falscher Taster (PC13)
 }
 bool Trans_Bereit_Einfahren::guard()
 {
@@ -68,7 +68,6 @@ bool Trans_Bereit_Einfahren::guard()
 }
 bool Trans_Bereit_Einfahren::action()
 {
-
     return true;
 }
 Events Trans_Bereit_Einfahren::getEvent()

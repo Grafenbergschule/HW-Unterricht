@@ -18,6 +18,7 @@ namespace ExtInterruptPins{
 
     #define S_START     PB0
     #define S_STOPP     PB3
+    #define S_SOFT_RESET PB4
    //  #define B_DRINNEN   PA1  // Sturm-Board
     #define B_DRINNEN PC13 // Didactic Elements, "User-Button"
     #define B_DRAUSSEN  PA6
