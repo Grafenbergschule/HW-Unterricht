@@ -57,14 +57,7 @@ Trans_Bereit_Einfahren::Trans_Bereit_Einfahren()
 }
 bool Trans_Bereit_Einfahren::guard()
 {
-    if (derAutomat.fsm_get_timeInState() >= 10)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
+    return true;
 }
 bool Trans_Bereit_Einfahren::action()
 {
