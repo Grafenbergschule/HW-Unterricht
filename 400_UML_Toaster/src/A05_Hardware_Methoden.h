@@ -67,6 +67,13 @@ namespace ExtInterruptPins{
 
 }
 
+
+namespace Reset
+{
+    void init();
+    bool softReset();
+    void hardReset();
+}
 namespace LEDs
 {
     void init(); // LEDs initialisieren

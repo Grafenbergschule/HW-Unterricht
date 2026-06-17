@@ -31,6 +31,27 @@ HardwareTimer Timer7 = HardwareTimer(TIM7);
 
 HardwareSerial bt_HM10(BT_RX,BT_TX);
 
+//=============================================================================
+// Reset
+//=============================================================================
+void Reset::init()
+{
+    pinMode(S_SOFT_RESET, INPUT_PULLDOWN); 
+}
+
+ bool Reset::softReset()
+ {
+    if (digitalRead(S_SOFT_RESET) == HIGH)
+    {
+        return true; 
+    }
+    else
+    {
+        return false;
+    }
+}
+
+
 
 
 //=============================================================================

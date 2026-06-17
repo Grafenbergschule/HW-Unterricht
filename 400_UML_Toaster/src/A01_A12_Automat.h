@@ -75,11 +75,12 @@ private:
 	// Zustandsfolgetabelle für diesen Automaten
 
  
-	State2State fsmApp[8] = {
+	State2State fsmApp[9] = {
 		// currentState State*   transition	ClassTransition*					   nextState State*	altState State*
 		{&initialisierung   ,   &initialisierung2bereit,                              &bereit,           NULL           },
         {&bereit            ,   &bereit2einfahren,                                    &einfahren,        NULL           },
 		{&einfahren         ,   &einfahren2heizen,                                    &heizen,       	 NULL           },
+		{&einfahren         ,   &einfahren2error,                                     &fehler,           NULL           },
 		{&heizen         	,   &heizen2ausfahren,                                    &ausfahren,        NULL           },
 		{&heizen         	,   &heizen2ausfahrenZeit,                                &ausfahren,        NULL           },
 		{&ausfahren        	,   &ausfahren2bereit,                                    &bereit,        	 NULL           },

@@ -90,9 +90,9 @@ bool Trans_Einfahren_Heizen::guard()
 {
     return true;
 }
+
 bool Trans_Einfahren_Heizen::action()
 {
-
     return true;
 }
 Events Trans_Einfahren_Heizen::getEvent()
@@ -260,13 +260,20 @@ Trans_Ausfahren_Error::~Trans_Ausfahren_Error()
 // default constructor
 Trans_Einfahren_Error::Trans_Einfahren_Error()
 {
-    ereignis = EndschalterDraussen;
+    ereignis = Tick; 
 }
 bool Trans_Einfahren_Error::guard()
 {
-
-    return true;
+    if (derAutomat.fsm_get_timeInState() >= 5)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
+
 bool Trans_Einfahren_Error::action()
 {
 
@@ -286,4 +293,38 @@ Trans_Einfahren_Error::~Trans_Einfahren_Error()
 {
 }
 
+
+
+//=============================================================================
+// Zustandsübergangsklasse SoftReset
+//=============================================================================
+
+// default constructor
+Trans_SoftReset::Trans_SoftReset()
+{
+    ereignis = Tick; 
+}
+bool Trans_SoftReset::guard()
+{
+    return Reset::softReset();
+}
+
+bool Trans_SoftReset::action()
+{
+
+    return true;
+}
+Events Trans_SoftReset::getEvent()
+{
+    return ereignis;
+}
+bool Trans_SoftReset::decision()
+{
+    return true;
+}
+
+// default destructor
+Trans_SoftReset::~Trans_SoftReset()
+{
+}
 

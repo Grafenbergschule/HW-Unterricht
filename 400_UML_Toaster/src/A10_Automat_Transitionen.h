@@ -153,5 +153,21 @@ class Trans_Ausfahren_Error : public Transition
 
 };
 
+class Trans_SoftReset : public Transition
+{
+		// properties
+		private:
+	
+		public:
+			bool guard();
+			bool action();
+			Events getEvent();
+			bool decision();
+
+            Trans_SoftReset();
+            ~Trans_SoftReset();
+
+};
+
 
 #endif /* APPLICATIONTRANSITIONS_H_ */

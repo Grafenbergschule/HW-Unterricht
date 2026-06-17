@@ -32,6 +32,7 @@ void StateInitialisierung::entryAction(){
 
     Motor::init();
     Heizung::init();
+    Reset::init(); 
 
     Timers::init_TIM7_interrupt();
     Timers::TIM7_start();
@@ -69,7 +70,7 @@ void StateBereit::entryAction() {
 
     Seriell::print("Toaster\n");
 
-    LEDs::ready(true);  // Zustand der LED ergänzen!!!!
+    LEDs::ready(true);  
     
 
     
@@ -82,7 +83,7 @@ void StateBereit::exitAction() {
 
     Seriell::print("Let's go! \n");
 
-    LEDs::ready(false);  // Zustand der LED ergänzen!!!!
+    LEDs::ready(false);  
 
 }
 
@@ -122,8 +123,8 @@ void StateEinfahren::exitAction() {
 //-----------------------------------------------------------------------------
 
 void StateEinfahren::doAction() {
-    
-    
+    Display::clear();
+    Display::print("Einfahren...");
 }	
 
 // default constructor
@@ -157,8 +158,8 @@ void StateHeizen::exitAction() {
 //-----------------------------------------------------------------------------
 
 void StateHeizen::doAction() {
-    
-    
+    Display::clear();
+    Display::print("Heizen...");
 }	
 
 // default constructor
@@ -179,6 +180,8 @@ StateHeizen::~StateHeizen()
 void StateAusfahren::entryAction() {
    
     Motor::rechtslauf(); 
+    Display::clear();
+    Display::print("Heizen...");
 }
 
 //-----------------------------------------------------------------------------
@@ -213,6 +216,7 @@ StateAusfahren::~StateAusfahren()
 void StateFehler::entryAction() {
    
     LEDs::error(true); // Fehler-LED an
+    Display::clear();
 }
 
 //-----------------------------------------------------------------------------
@@ -223,6 +227,8 @@ void StateFehler::exitAction() {
 //-----------------------------------------------------------------------------
 
 void StateFehler::doAction() {
+    Display::clear();
+    Display::print("Fehler");
     
 }	
 
