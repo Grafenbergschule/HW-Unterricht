@@ -27,8 +27,6 @@ namespace ExtInterruptPins{
 
 namespace LEDs
 {
-    #define LED_READY   PC5
-
     #define LED_RED PC6
     #define LED_GREEN PC7
     #define LED_BLUE PC8

@@ -242,17 +242,28 @@ void ExtInterruptPins::extint_Draussen_disable(void)
 
 void LEDs::init()
 {
-    pinMode(LED_READY,OUTPUT);
-    digitalWrite(LED_READY,LOW);
-    
+    pinMode(LED_RED,OUTPUT);
+    pinMode(LED_GREEN,OUTPUT);
+    pinMode(LED_BLUE,OUTPUT);
 }
 
 
-void LEDs::ready(bool OnOff)
+void LEDs::red(bool OnOff)
 {
-    
-    if(OnOff == true) digitalWrite(LED_READY,HIGH); // LED an
-    else digitalWrite(LED_READY,LOW); // LED aus
+    if(OnOff == true) digitalWrite(LED_RED,HIGH); // LED an
+    else digitalWrite(LED_RED,LOW); // LED aus
+}
+
+void LEDs::green(bool OnOff)
+{
+    if(OnOff == true) digitalWrite(LED_GREEN,HIGH); // LED an
+    else digitalWrite(LED_GREEN,LOW); // LED aus
+}
+
+void LEDs::blue(bool OnOff)
+{
+    if(OnOff == true) digitalWrite(LED_BLUE,HIGH); // LED an
+    else digitalWrite(LED_BLUE,LOW); // LED aus
 }
 
 //=============================================================================

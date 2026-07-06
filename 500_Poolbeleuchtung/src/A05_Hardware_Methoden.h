@@ -65,7 +65,9 @@ namespace ExtInterruptPins{
 namespace LEDs
 {
     void init(); // LEDs initialisieren
-    void ready(bool OnOff); // LED_READY an- bzw. abschalten
+    void red(bool OnOff);
+    void green(bool OnOff);
+    void blue(bool OnOff);
 }
 
 namespace Motor
