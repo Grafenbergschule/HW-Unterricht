@@ -24,10 +24,8 @@ enum Events {
 	
 
 	// User Events
-	TasterStart,
-	TasterStopp,
-	EndschalterDrinnen,
-	EndschalterDraussen,
+	TasterModPlus,
+	Hell
     
  
     
