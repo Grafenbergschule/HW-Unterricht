@@ -15,6 +15,7 @@
 
 #include <cstdio>
 #include <stdarg.h>
+#include <Wire.h>
 
 
 
@@ -381,4 +382,60 @@ unsigned int Bluetooth::HM10_readString(String *buf)
     *buf = bt_HM10.readString();
     
     return((*buf).length());
+}
+
+
+
+//=============================================================================
+// Sensor
+//=============================================================================
+namespace Sensor
+{
+    void Sensor::init_Lichtsensor(void)
+    {
+        pinMode(LICHTSENSOR, INPUT);
+        analogReadResolution(12); // 12 Bit Auflösung, Wertebereich 0..4095
+    }
+    bool Sensor::read_Lichtsensor(void)
+    {
+        int sensorValue = analogRead(LICHTSENSOR);
+        float voltage = (sensorValue/4095) * 3.3; 
+
+        if (voltage < 0.25)
+        {
+            return true; // hell
+        }
+        else
+        {
+            return false; // false
+        }
+    }
+
+    void Sensor::init_Temperatursensor(void)
+    {
+        Wire.setSCL(TEMPSENSOR_SCL);
+        Wire.setSDA(TEMPSENSOR_SDA);
+        Wire.begin();
+        Wire.setClock(10000); // 10kHz
+
+        #define TEMPSENSOR_ADDRESS 0x44 // I2C-Adresse des Temperatursensors
+
+        Wire.beginTransmission(TEMPSENSOR_ADDRESS);
+        Wire.write(0x2C); // Clock Stretching aktivieren
+        Wire.write(0x06); // Repeatability: High
+        Wire.endTransmission();
+    }
+
+    int Sensor::read_Temperatursensor(void)
+    {
+        Wire.beginTransmission(TEMPSENSOR_ADDRESS);
+
+        Wire.requestFrom(TEMPSENSOR_ADDRESS, 2); // 2 Bytes anfordern
+        int Temp_MSB = Wire.read();
+        int Temp_LSB = Wire.read();
+        Wire.endTransmission();
+
+        int Temp_Raw = (Temp_MSB << 8) | Temp_LSB; // MSB und LSB zusammenfügen
+        return Temp_Raw;
+    }
 }
