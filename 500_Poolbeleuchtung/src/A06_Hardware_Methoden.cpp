@@ -396,7 +396,7 @@ namespace Sensor
         pinMode(LICHTSENSOR, INPUT);
         analogReadResolution(12); // 12 Bit Auflösung, Wertebereich 0..4095
     }
-    bool Sensor::read_Lichtsensor(void)
+    bool Sensor::istHell(void)
     {
         int sensorValue = analogRead(LICHTSENSOR);
         float voltage = (sensorValue/4095) * 3.3; 
@@ -426,7 +426,7 @@ namespace Sensor
         Wire.endTransmission();
     }
 
-    int Sensor::read_Temperatursensor(void)
+    int Sensor::read_Temperatursensor(void) // returns temperature in °C as an integer
     {
         Wire.beginTransmission(TEMPSENSOR_ADDRESS);
 
@@ -436,6 +436,6 @@ namespace Sensor
         Wire.endTransmission();
 
         int Temp_Raw = (Temp_MSB << 8) | Temp_LSB; // MSB und LSB zusammenfügen
-        return Temp_Raw;
+        return -45 + (175 * Temp_Raw / 65535); // Temperatur in °C berechnen
     }
 }

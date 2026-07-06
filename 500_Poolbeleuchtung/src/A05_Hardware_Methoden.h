@@ -106,10 +106,10 @@ namespace Bluetooth
 namespace Sensor
 {
     void init_Lichtsensor(void);
-    bool read_Lichtsensor(void);
+    bool istHell(void);
 
     void init_Temperatursensor(void);
-    int read_Temperatursensor(void);
+    int read_Temperatursensor(void); // returns temperature in °C as an integer
 }
 
 #endif /* HARDWARE_H_ */
