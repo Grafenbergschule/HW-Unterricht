@@ -15,7 +15,7 @@
 #include <stddef.h>  // für size_t
 #include <stdint.h> // für uint8_t
 #include <stdbool.h> // damit bool als (abgeleiteter) Datentyp existiert
-#include <WString.h>
+//#include <WString.h>
 
 
 namespace Display{

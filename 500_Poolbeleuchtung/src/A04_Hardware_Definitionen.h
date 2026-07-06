@@ -21,12 +21,17 @@ namespace ExtInterruptPins{
    //  #define B_DRINNEN   PA1  // Sturm-Board
     #define B_DRINNEN PC13 // Didactic Elements, "User-Button"
     #define B_DRAUSSEN  PA6
+    #define T_MOD_PLUS PB0
 
 }
 
 namespace LEDs
 {
     #define LED_READY   PC5
+
+    #define LED_RED PC6
+    #define LED_GREEN PC7
+    #define LED_BLUE PC8
 }
 
 namespace Motor
@@ -69,5 +74,13 @@ namespace Bluetooth
 
     // BT enable pin
     #define BT_EN PB_12
+}
+
+namespace Sensor
+{
+    #define LICHTSENSOR PA0
+
+    #define TEMPSENSOR_SCL PB8
+    #define TEMPSENSOR_SDA PB9
 }
 #endif /* HARDWARE_HWDEFS_H_ */
