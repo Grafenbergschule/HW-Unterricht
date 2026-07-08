@@ -33,32 +33,8 @@ namespace Seriell{
 }
 
 namespace ExtInterruptPins{
-    void isr_Start(void);
-    void isr_Stopp(void);
-    void isr_Drinnen(void);
-    void isr_Draussen(void);
-    
-    
 
-    void init_extint_Start(void);
-    void init_extint_Stopp(void);
-    void init_extint_Drinnen(void);
-    void init_extint_Draussen(void);
-
-
-
-    void extint_Start_enable(void);
-    void extint_Start_disable(void);
-
-    void extint_Stopp_enable(void);
-    void extint_Stopp_disable(void);
-
-    void extint_Drinnen_enable(void);
-    void extint_Drinnen_disable(void);
-
-    void extint_Draussen_enable(void);
-    void extint_Draussen_disable(void);
-    
+    void init_ModPlus(); 
 
 }
 

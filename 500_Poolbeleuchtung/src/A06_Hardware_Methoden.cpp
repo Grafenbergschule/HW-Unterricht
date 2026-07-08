@@ -109,131 +109,15 @@ void Seriell::print(const char* format, ...)
 // Externe InterruptPins
 //=============================================================================
 
-// Taster Start
-
-void ExtInterruptPins::init_extint_Start()
+void ExtInterruptPins::init_ModPlus()
 {
-    // Dies ist so zwingend notwendig! Ohne den richtigen pinMode keine stabile Funktion!
-    pinMode(S_START,INPUT_PULLDOWN);
-    attachInterrupt(digitalPinToInterrupt(S_START),isr_Start,RISING);
-    
+    pinMode(T_MOD_PLUS,INPUT_PULLDOWN);
+    attachInterrupt(digitalPinToInterrupt(T_MOD_PLUS),isr_ModPlus,RISING);
 }
 
-
-void ExtInterruptPins::isr_Start(void)
+void ExtInterruptPins::isr_ModPlus(void)
 {
-    
-    derAutomat.sendEvent(TasterStart);
-    
-}
-
-
-void ExtInterruptPins::extint_Start_enable(void)
-{
-    attachInterrupt(digitalPinToInterrupt(S_START),isr_Start,RISING);
-    
-}
-
-void ExtInterruptPins::extint_Start_disable(void)
-{
-    detachInterrupt(digitalPinToInterrupt(S_START));
-    
-}
-
-// Taster Stopp
-
-void ExtInterruptPins::init_extint_Stopp()
-{
-    pinMode(S_STOPP,INPUT_PULLDOWN);
-    attachInterrupt(digitalPinToInterrupt(S_STOPP),isr_Stopp,RISING);
-    
-}
-
-
-void ExtInterruptPins::isr_Stopp(void)
-{
-    derAutomat.sendEvent(TasterStopp);
-}
-
-
-void ExtInterruptPins::extint_Stopp_enable(void)
-{
-    attachInterrupt(digitalPinToInterrupt(S_STOPP),isr_Stopp,RISING);
-    
-}
-
-void ExtInterruptPins::extint_Stopp_disable(void)
-{
-    detachInterrupt(digitalPinToInterrupt(S_STOPP));
-    
-}
-
-
-// Endschalter Drinnen
-
-void ExtInterruptPins::init_extint_Drinnen()
-{
-    // Sturm-Board
-//    pinMode(B_DRINNEN,INPUT_PULLDOWN);
-//    attachInterrupt(digitalPinToInterrupt(B_DRINNEN),isr_Drinnen,RISING);
-
-    // Didactic Elements
-    pinMode(B_DRINNEN,INPUT);
-    attachInterrupt(digitalPinToInterrupt(B_DRINNEN),isr_Drinnen,FALLING);    
-    
-}
-
-
-void ExtInterruptPins::isr_Drinnen(void)
-{
-    derAutomat.sendEvent(EndschalterDrinnen);
-}
-
-
-void ExtInterruptPins::extint_Drinnen_enable(void)
-{
-    // Sturm-Board
-    // attachInterrupt(digitalPinToInterrupt(B_DRINNEN),isr_Drinnen,RISING);
-
-    // Didactic Elements
-    attachInterrupt(digitalPinToInterrupt(B_DRINNEN),isr_Drinnen,FALLING);    
-
-    
-}
-
-void ExtInterruptPins::extint_Drinnen_disable(void)
-{
-    detachInterrupt(digitalPinToInterrupt(B_DRINNEN));
-    
-}
-
-
-// Endschalter Draussen
-
-void ExtInterruptPins::init_extint_Draussen()
-{
-    pinMode(B_DRAUSSEN,INPUT_PULLDOWN);
-    attachInterrupt(digitalPinToInterrupt(B_DRAUSSEN),isr_Draussen,RISING);
-    
-}
-
-
-void ExtInterruptPins::isr_Draussen(void)
-{
-    derAutomat.sendEvent(EndschalterDraussen);
-}
-
-
-void ExtInterruptPins::extint_Draussen_enable(void)
-{
-    attachInterrupt(digitalPinToInterrupt(B_DRAUSSEN),isr_Draussen,RISING);
-    
-}
-
-void ExtInterruptPins::extint_Draussen_disable(void)
-{
-    detachInterrupt(digitalPinToInterrupt(B_DRAUSSEN));
-    
+    derAutomat.sendEvent(TasterModPlus);
 }
 
 //=============================================================================

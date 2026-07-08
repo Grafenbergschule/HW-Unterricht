@@ -16,13 +16,7 @@
 
 namespace ExtInterruptPins{
 
-    #define S_START     PB0
-    #define S_STOPP     PB3
-   //  #define B_DRINNEN   PA1  // Sturm-Board
-    #define B_DRINNEN PC13 // Didactic Elements, "User-Button"
-    #define B_DRAUSSEN  PA6
     #define T_MOD_PLUS PB0
-
 }
 
 namespace LEDs
