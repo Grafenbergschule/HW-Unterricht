@@ -10,7 +10,8 @@
 #include "A05_Hardware_Methoden.h"
 #include "A04_Hardware_Definitionen.h"
 #include <Arduino.h>
-#include "A18_LiquidCrystal_I2C.h"
+//#include "A18_LiquidCrystal_I2C.h"
+#include <LiquidCrystal_PCF8574.h>
 #include "A14_Variable_Global.h" // für globalen Zugriff auf den Automaten derAutomat, speziell für isr
 
 #include <cstdio>
@@ -81,6 +82,12 @@ void Display::print(const char *format, ...)
 
     Wire.end();
 
+}
+
+void Display::lcdAusgWasserT_Modus()
+{
+    Display::print("Wasser: " + Sensor::read_Temperatursensor() + "°C");
+    Display::
 }
 
 //=============================================================================
