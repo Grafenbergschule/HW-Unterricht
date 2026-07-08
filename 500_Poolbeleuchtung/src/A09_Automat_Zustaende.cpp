@@ -15,37 +15,29 @@
 
 #include <cstdint>
 #include <stdint.h>
+#include <string>
 
 //=============================================================================
 // Zustandsklasse StateInitialisierung
 //=============================================================================
 void StateInitialisierung::entryAction(){
 
-    
-    // Seriell::init(); // muss in void setup() aufgerufen werden! :-(
-    Display::init();
-    LEDs::init();
-    ExtInterruptPins::init_extint_Start();
-    ExtInterruptPins::init_extint_Stopp();
-    ExtInterruptPins::init_extint_Drinnen();
-    ExtInterruptPins::init_extint_Draussen();
-
-    Motor::init();
-    Heizung::init();
-
-    Timers::init_TIM7_interrupt();
-    Timers::TIM7_start();
-
-    derAutomat.sendEvent(NoEvent); // Hiermit wird die Transition nach Bereit ausgelöst
-
+    ExtInterruptPins::init_ModPlus(); 
+    LEDs::init(); // LEDs initialisieren 
+    Display::init(); // Display initialisieren
 }
 
-void StateInitialisierung::exitAction(){
-
+void StateInitialisierung::exitAction()
+{
 }
 
-void StateInitialisierung::doAction(){
+void StateInitialisierung::doAction()
+{
+}
 
+std::string StateInitialisierung::getNameOfState()
+{
+    return "INIT";
 }
 
 // default constructor
@@ -60,149 +52,184 @@ StateInitialisierung::~StateInitialisierung()
 }
 
 //=============================================================================
-// Zustandsklasse StateBereit
+// Zustandsklasse StateLICHT_AUS
 //=============================================================================
-void StateBereit::entryAction() {
-
-    Display::locate(0, 0);
-    Display::print("Automat");
-
-    Seriell::print("Automat\n");
-
-    LEDs::;  // Zustand der LED ergänzen!!!!
-    
-
+void StateLICHT_AUS::entryAction()
+{
     
 }
 
-//-----------------------------------------------------------------------------
-void StateBereit::exitAction() {
-    Display::locate(0, 1);
-    Display::print("Let's go!");
+void StateLICHT_AUS::exitAction()
+{
+}
 
-    Seriell::print("Let's go! \n");
+void StateLICHT_AUS::doAction()
+{
+}
 
-    LEDs::;  // Zustand der LED ergänzen!!!!
+StateLICHT_AUS::StateLICHT_AUS()
+{
 
 }
 
-//-----------------------------------------------------------------------------
-
-void StateBereit::doAction() 
-{
-
-}	
-
-// default constructor
-StateBereit::StateBereit()
+StateLICHT_AUS::~StateLICHT_AUS()
 {
 
 }
-// default destructor
-StateBereit::~StateBereit()
-{
 
+std::string StateLICHT_AUS::getNameOfState()
+{
+    return "LICHT_AUS";
 }
 
 //=============================================================================
-// Zustandsklasse StateEinfahren
+// Zustandsklasse StateVERLAUF
 //=============================================================================
-void StateEinfahren::entryAction() {
-   
-    Motor::linkslauf(); //Aktion ergänzen: Motor soll Toast einfahren
-}
-
-//-----------------------------------------------------------------------------
-void StateEinfahren::exitAction() {
-
-    Motor::stopp(); //Aktion ergänzen: Motor soll stoppen
-
-}
-
-//-----------------------------------------------------------------------------
-
-void StateEinfahren::doAction() {
-    
-    
-}	
-
-// default constructor
-StateEinfahren::StateEinfahren()
+void StateVERLAUF::entryAction()
 {
-    
 }
-// default destructor
-StateEinfahren::~StateEinfahren()
+
+void StateVERLAUF::exitAction()
+{
+}
+
+void StateVERLAUF::doAction()
+{
+}
+
+StateVERLAUF::StateVERLAUF()
 {
 
 }
 
+StateVERLAUF::~StateVERLAUF()
+{
 
+}
+
+std::string StateVERLAUF::getNameOfState()
+{
+    return "VERLAUF";
+}
 
 //=============================================================================
-// Zustandsklasse StateHeizen
+// Zustandsklasse StateBLAU
 //=============================================================================
-void StateHeizen::entryAction() {
-   
-    Heizung::heizelement(true); 
-}
-
-//-----------------------------------------------------------------------------
-void StateHeizen::exitAction() {
-
-    Heizung::heizelement(false);
-
-}
-
-//-----------------------------------------------------------------------------
-
-void StateHeizen::doAction() {
-    
-    
-}	
-
-// default constructor
-StateHeizen::StateHeizen()
+void StateBLAU::entryAction()
 {
-    
 }
-// default destructor
-StateHeizen::~StateHeizen()
+
+void StateBLAU::exitAction()
+{
+}
+
+void StateBLAU::doAction()
+{
+}
+
+StateBLAU::StateBLAU()
 {
 
 }
 
+StateBLAU::~StateBLAU()
+{
+
+}
+
+std::string StateBLAU::getNameOfState()
+{
+    return "BLAU";
+}
 
 //=============================================================================
-// Zustandsklasse StateAusfahren
+// Zustandsklasse StateGRUEN
 //=============================================================================
-void StateAusfahren::entryAction() {
-   
-    Motor::rechtslauf(); 
-}
-
-//-----------------------------------------------------------------------------
-void StateAusfahren::exitAction() {
-
-    Motor::stopp();
-
-}
-
-//-----------------------------------------------------------------------------
-
-void StateAusfahren::doAction() {
-    
-    
-}	
-
-// default constructor
-StateAusfahren::StateAusfahren()
+void StateGRUEN::entryAction()
 {
-    
 }
-// default destructor
-StateAusfahren::~StateAusfahren()
+
+void StateGRUEN::exitAction()
+{
+}
+
+void StateGRUEN::doAction()
+{
+}
+
+StateGRUEN::StateGRUEN()
 {
 
 }
+
+StateGRUEN::~StateGRUEN()
+{
+
+}
+
+std::string StateGRUEN::getNameOfState()
+{
+    return "GRUEN";
+}
+
+//=============================================================================
+// Zustandsklasse StateROT
+//=============================================================================
+void StateROT::entryAction()
+{
+}
+
+void StateROT::exitAction()
+{
+}
+
+void StateROT::doAction()
+{
+}
+
+StateROT::StateROT()
+{
+
+}
+
+StateROT::~StateROT()
+{
+
+}
+
+std::string StateROT::getNameOfState()
+{
+    return "ROT";
+}
+
+//=============================================================================
+// Zustandsklasse StateWEISS
+//=============================================================================
+void StateWEISS::entryAction()
+{
+}
+
+void StateWEISS::exitAction()
+{
+}
+
+void StateWEISS::doAction()
+{
+}
+
+StateWEISS::StateWEISS()
+{
+
+}
+
+StateWEISS::~StateWEISS()
+{
+
+}
+
+std::string StateWEISS::getNameOfState()
+{
+    return "WEISS";
+}
+
 

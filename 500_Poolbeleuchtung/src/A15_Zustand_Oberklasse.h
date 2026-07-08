@@ -13,12 +13,14 @@
 #define __CLASSSTATE_H__
 
 #include <stdint.h>
+#include <string>
 
 class State {
 	public:
 	virtual void entryAction() = 0;
 	virtual void exitAction() = 0;
     virtual void doAction() = 0;
+    virtual std::string getNameOfState() = 0;
 
 };
 

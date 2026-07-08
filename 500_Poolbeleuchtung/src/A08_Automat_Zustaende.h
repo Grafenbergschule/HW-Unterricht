@@ -23,10 +23,12 @@
  *  Initialisierungszustand
 */
 class StateInitialisierung : public State {
-  public:
+  public: 
     void entryAction();
     void exitAction();
     void doAction();
+
+    std::string getNameOfState();
 
     StateInitialisierung();
     ~StateInitialisierung();
@@ -34,71 +36,90 @@ class StateInitialisierung : public State {
 };
 
 /*
- *  Zustand Bereit
+ *  Licht aus Zustand
 */
-class StateBereit : public State {
- private:
-
+class StateLICHT_AUS : public State {
   public:
     void entryAction();
     void exitAction();
     void doAction();
-    
+    std::string getNameOfState();
 
-    StateBereit();
-    ~StateBereit();
-};
-
-
-/*
- *  Zustand Start
-*/
-class  : public State { //hier muss der Name des Zustands ergänzt werden
-  private:
-
-  public:
-    void entryAction();
-    void exitAction();
-    void doAction();
-
-    
-
-    
-
-
-/*
- *  Zustand Heizen
-*/
-class StateHeizen : public State {
-  private:
-
-  public:
-    void entryAction();
-    void exitAction();
-    void doAction();
-
-    
-
-    StateHeizen();
-    ~StateHeizen();
+    StateLICHT_AUS();
+    ~StateLICHT_AUS();
 };
 
 /*
- *  Zustand Ausfahren
+ *  Verlauf Zustand
 */
-class StateAusfahren : public State {
-  private:
-
+class StateVERLAUF : public State {
   public:
     void entryAction();
     void exitAction();
     void doAction();
+    std::string getNameOfState();
 
-    
-
-    StateAusfahren();
-    ~StateAusfahren();
+    StateVERLAUF();
+    ~StateVERLAUF();
 };
+
+/*
+ *  Blau Zustand
+*/
+class StateBLAU : public State {
+  public:
+    void entryAction();
+    void exitAction();
+    void doAction();
+    std::string getNameOfState();
+
+    StateBLAU();
+    ~StateBLAU();
+};
+
+/*
+ *  Gruen Zustand
+*/
+class StateGRUEN : public State {
+  public:
+    void entryAction();
+    void exitAction();
+    void doAction();
+    std::string getNameOfState();
+
+    StateGRUEN();
+    ~StateGRUEN();
+};
+
+/*
+ *  Rot Zustand
+*/
+class StateROT : public State {
+  public:
+    void entryAction();
+    void exitAction();
+    void doAction();
+    std::string getNameOfState();
+
+    StateROT();
+    ~StateROT();
+};
+
+/*
+ *  Weiss Zustand
+*/
+class StateWEISS : public State {
+  public:
+    void entryAction();
+    void exitAction();
+    void doAction();
+    std::string getNameOfState();
+
+    StateWEISS();
+    ~StateWEISS();
+};
+
+
 
 
 
