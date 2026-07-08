@@ -25,8 +25,6 @@ namespace Display{
 }
 
 
-
-
 namespace Seriell{
     void init(void);
     void print(const char*, ...);
@@ -46,20 +44,6 @@ namespace LEDs
     void blue(bool OnOff);
 }
 
-namespace Motor
-{
-    void init(); // Motor initialisieren
-    void linkslauf();
-    void rechtslauf();
-    void stopp();
-}
-
-namespace Heizung
-{
-    void init(); // Heizung initialisieren
-    void heizelement(bool OnOff);
-}
-
 namespace Timers{
     
     void init_TIM7_interrupt(void);
@@ -67,18 +51,6 @@ namespace Timers{
 
     void TIM7_start(void);
     void TIM7_stop(void);
-}
-
-namespace Bluetooth
-{
-
-    void HM10_init(void);
-    int HM10_available(void);
-    
-    int HM10_read(void);
-    
-    unsigned int HM10_readString(String* buf);
-
 }
 
 namespace Sensor

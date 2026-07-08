@@ -151,60 +151,6 @@ void LEDs::blue(bool OnOff)
 }
 
 //=============================================================================
-// Motor
-//=============================================================================
-
-void Motor::init(void)
-{
-    pinMode(MOTOR_A,OUTPUT);
-    digitalWrite(MOTOR_A,LOW);    
-
-    pinMode(MOTOR_B,OUTPUT);
-    digitalWrite(MOTOR_B,LOW);    
-}
-
-
-void Motor::linkslauf()
-{
-    
-    digitalWrite(MOTOR_A,LOW); // Motor Anschluss A aus
-    digitalWrite(MOTOR_B,HIGH); // Motor Anschluss B an
-
-}
-
-void Motor::rechtslauf()
-{
-    
-    digitalWrite(MOTOR_A,HIGH); // Motor Anschluss A an
-    digitalWrite(MOTOR_B,LOW); // Motor Anschluss B aus
-
-}
-
-void Motor::stopp(void)
-{
-    
-    digitalWrite(MOTOR_A,LOW); // Motor Anschluss A aus
-    digitalWrite(MOTOR_B,LOW); // Motor Anschluss B aus
-}
-
-//=============================================================================
-// Heizung
-//=============================================================================
-
-void Heizung::init(void)
-{
-    pinMode(HEIZUNG,OUTPUT);
-    digitalWrite(HEIZUNG,LOW);
-}
-
-void Heizung::heizelement(bool OnOff)
-{
-    
-    if(OnOff == true) digitalWrite(HEIZUNG,HIGH); // Heizung an
-    else digitalWrite(HEIZUNG,LOW); // Heizung aus
-}
-
-//=============================================================================
 // Timer
 //=============================================================================
 
@@ -239,46 +185,6 @@ void Timers::TIM7_stop()
     
     Timer7.pause();
 }
-
-
-//=============================================================================
-// Bluetooth
-//=============================================================================
-
-void Bluetooth::HM10_init()
-{
-    
-    pinMode(BT_EN,OUTPUT); // 0: kein Konfigurationsmodus, 1: Konfigurationsmodus
-    digitalWrite(BT_EN,LOW ); // 0, also kein Konfigurationsmodus
-
-    // Set desired properties (9600-8-N-1). HC10 kann nur 9600Baud 
-    bt_HM10.begin(9600,SERIAL_8N1);
-
-}
-
-
-int Bluetooth::HM10_available()
-{
-    return(bt_HM10.available());
-}
-
-
-
-int Bluetooth::HM10_read(void)
-{
-    return(bt_HM10.read());
-}
-
-
-
-unsigned int Bluetooth::HM10_readString(String *buf)
-{
-    
-    *buf = bt_HM10.readString();
-    
-    return((*buf).length());
-}
-
 
 
 //=============================================================================
