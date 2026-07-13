@@ -16,87 +16,146 @@
 
 #include <stdint.h>
 
-class Trans_Initialisierung_Bereit : public Transition
+class Trans_INIT2LICHT_AUS : public Transition
 {
-		// properties
-		private:
-	
-		public:
-			bool guard();
-			bool action();
-			Events getEvent();
-			bool decision();
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
 
-            Trans_Initialisierung_Bereit();
-            ~Trans_Initialisierung_Bereit();
+		Trans_INIT2LICHT_AUS();
+		~Trans_INIT2LICHT_AUS();
 
 };
 
-class  : public Transition //Transition von Bereit nach Einfahren hier ergänzen
+class Trans_LICHT_AUS2WEISS : public Transition
 {
-		// properties
-		private:
-	
-		public:
-			bool guard();
-			bool action();
-			Events getEvent();
-			bool decision();
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
 
-            
+		Trans_LICHT_AUS2WEISS();
+		~Trans_LICHT_AUS2WEISS();
 
 };
 
-
-
-
-class Trans_Einfahren_Heizen : public Transition
+class Trans_WEISS2ROT : public Transition
 {
-		// properties
-		private:
-	
-		public:
-			bool guard();
-			bool action();
-			Events getEvent();
-			bool decision();
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
 
-            Trans_Einfahren_Heizen();
-            ~Trans_Einfahren_Heizen();
+		Trans_WEISS2ROT();
+		~Trans_WEISS2ROT();
 
 };
 
-
-class Trans_Heizen_Ausfahren : public Transition
+class Trans_ROT2GRUEN : public Transition
 {
-		// properties
-		private:
-	
-		public:
-			bool guard();
-			bool action();
-			Events getEvent();
-			bool decision();
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
 
-            Trans_Heizen_Ausfahren();
-            ~Trans_Heizen_Ausfahren();
+		Trans_ROT2GRUEN();
+		~Trans_ROT2GRUEN();
 
 };
 
-
-class Trans_Ausfahren_Bereit : public Transition
+class Trans_GRUEN2BLAU : public Transition
 {
-		// properties
-		private:
-	
-		public:
-			bool guard();
-			bool action();
-			Events getEvent();
-			bool decision();
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
 
-            Trans_Ausfahren_Bereit();
-            ~Trans_Ausfahren_Bereit();
+		Trans_GRUEN2BLAU();
+		~Trans_GRUEN2BLAU();
+
+};
+
+class Trans_BLAU2VERLAUF : public Transition
+{
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
+
+		Trans_BLAU2VERLAUF();
+		~Trans_BLAU2VERLAUF();
+
+};
+
+class Trans_VERLAUF2LICHT_AUS : public Transition
+{
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
+
+		Trans_VERLAUF2LICHT_AUS();
+		~Trans_VERLAUF2LICHT_AUS();
+
+};
+
+class Trans_BLAU2LICHT_AUS : public Transition
+{
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
+
+		Trans_BLAU2LICHT_AUS();
+		~Trans_BLAU2LICHT_AUS();
+
+};
+
+class Trans_GRUEN2LICHT_AUS : public Transition
+{
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
+
+		Trans_GRUEN2LICHT_AUS();
+		~Trans_GRUEN2LICHT_AUS();
+
+};
+
+class Trans_ROT2LICHT_AUS : public Transition
+{
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
+
+		Trans_ROT2LICHT_AUS();
+		~Trans_ROT2LICHT_AUS();
+
+};
+
+class Trans_WEISS2LICHT_AUS : public Transition
+{
+	public:
+		bool guard();
+		bool action();
+		Events getEvent();
+		bool decision();
+
+		Trans_WEISS2LICHT_AUS();
+		~Trans_WEISS2LICHT_AUS();
 
 };
 

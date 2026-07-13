@@ -49,21 +49,29 @@ private:
 	// Zustände, Objekte aus den jeweiligen Zustandsklassen in A08_Automat_Zustaende.h
 
 	 StateInitialisierung 	initialisierung;
-     StateBereit          	bereit;
-	        	einfahren; // hier muss der Name des Zustands ergänzt werden
-	 StateHeizen		  	heizen;
-	 StateAusfahren		  	ausfahren;
+	 StateLICHT_AUS			lichtAus;
+	 StateWEISS				weiss;
+	 StateROT				rot;
+	 StateGRUEN				gruen;
+	 StateBLAU				blau;
+	 StateVERLAUF			verlauf;
      
 
 	State* const                initState = &initialisierung; // Erster Zustand nach Pseudo-Start-Zustand
 
 	// Transitionen, Objekte aus den jeweiligen Zustandsklassen in ClassTransitions.h
 
-	Trans_Initialisierung_Bereit initialisierung2bereit;
-    bereit2einfahren; // hier muss der Name der Übergangsklasse ergänzt werden
-	Trans_Einfahren_Heizen	einfahren2heizen;
-	Trans_Heizen_Ausfahren	heizen2ausfahren;
-	Trans_Ausfahren_Bereit	ausfahren2bereit;
+	Trans_INIT2LICHT_AUS			init2lichtAus;
+	Trans_LICHT_AUS2WEISS			lichtAus2weiss;
+	Trans_WEISS2ROT				weiss2rot;
+	Trans_ROT2GRUEN				rot2gruen;
+	Trans_GRUEN2BLAU				gruen2blau;
+	Trans_BLAU2VERLAUF				blau2verlauf;
+	Trans_VERLAUF2LICHT_AUS			verlauf2lichtAus;
+	Trans_BLAU2LICHT_AUS			blau2lichtAus;
+	Trans_GRUEN2LICHT_AUS			gruen2lichtAus;
+	Trans_ROT2LICHT_AUS				rot2lichtAus;
+	Trans_WEISS2LICHT_AUS			weiss2lichtAus;
 
 	// Finite State Machine, Objekt aus StateMachine.h
 	StateMachine eineFSM;
@@ -71,14 +79,19 @@ private:
 	// Zustandsfolgetabelle für diesen Automaten
 
  
-	State2State fsmApp[5] = {
+	State2State fsmApp[11] = {
 		// currentState State*   transition	ClassTransition*					   nextState State*	altState State*
-
-		{&initialisierung   ,   &initialisierung2bereit,                              &bereit,           NULL           },
-        {&bereit            ,   &bereit2einfahren,                                    &einfahren,        NULL           },
-		{&einfahren         ,   &einfahren2heizen,                                    &heizen,       	 NULL           },
-		{&heizen         	,   &heizen2ausfahren,                                    &ausfahren,        NULL           },
-		{&ausfahren        	,   &ausfahren2bereit,                                    &bereit,        	 NULL           },
+		{&initialisierung   ,   &init2lichtAus,                                       &lichtAus,         NULL           },
+		{&lichtAus          ,   &lichtAus2weiss,                                      &weiss,            NULL           },
+		{&weiss             ,   &weiss2rot,                                           &rot,               NULL           },
+		{&rot               ,   &rot2gruen,                                           &gruen,             NULL           },
+		{&gruen             ,   &gruen2blau,                                          &blau,              NULL           },
+		{&blau              ,   &blau2verlauf,                                        &verlauf,           NULL           },
+		{&verlauf           ,   &verlauf2lichtAus,                                    &lichtAus,          NULL           },
+		{&blau              ,   &blau2lichtAus,                                       &lichtAus,          NULL           },
+		{&gruen             ,   &gruen2lichtAus,                                      &lichtAus,          NULL           },
+		{&rot               ,   &rot2lichtAus,                                        &lichtAus,          NULL           },
+		{&weiss             ,   &weiss2lichtAus,                                      &lichtAus,          NULL           },
 	};
 
 	volatile Events evQueue[EventQueueSize]; // Feld aus Event-enum, in der die einzelnen aufgetretenen Ereignisse abgelegt werden

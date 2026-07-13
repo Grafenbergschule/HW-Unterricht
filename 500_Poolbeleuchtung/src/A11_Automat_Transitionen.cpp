@@ -15,180 +15,376 @@
 
 
 //=============================================================================
-// Zustandsübergangsklasse Trans_Initialisierung_Bereit
+// Zustandsübergangsklasse Trans_INIT2LICHT_AUS
 //=============================================================================
 
-// default constructor
-Trans_Initialisierung_Bereit::Trans_Initialisierung_Bereit()
+Trans_INIT2LICHT_AUS::Trans_INIT2LICHT_AUS()
 {
-    ereignis = NoEvent; // unbedingter Übergang, also muss am ENde der entry() für Initialieierung
-                        // sendEvent(NoEvent) kommen um diesen Übergang auszulösen.
+    ereignis = NoEvent;
 }
 
-bool Trans_Initialisierung_Bereit::guard()
+bool Trans_INIT2LICHT_AUS::guard()
 {
     return true;
 }
-bool Trans_Initialisierung_Bereit::action()
+
+bool Trans_INIT2LICHT_AUS::action()
 {
     return true;
 }
-Events Trans_Initialisierung_Bereit::getEvent()
+
+Events Trans_INIT2LICHT_AUS::getEvent()
 {
     return ereignis;
 }
-bool Trans_Initialisierung_Bereit::decision()
+
+bool Trans_INIT2LICHT_AUS::decision()
 {
     return true;
 }
 
-// default destructor
-Trans_Initialisierung_Bereit::~Trans_Initialisierung_Bereit()
+Trans_INIT2LICHT_AUS::~Trans_INIT2LICHT_AUS()
 {
-
 }
+
 
 //=============================================================================
-// Zustandsübergangsklasse Trans_      Hier ergänzen: Übergangsklasse von Bereit nach Einfahren
+// Zustandsübergangsklasse Trans_LICHT_AUS2WEISS
 //=============================================================================
 
-// default constructor
-Trans_Bereit_Einfahren::Trans_Bereit_Einfahren()
+Trans_LICHT_AUS2WEISS::Trans_LICHT_AUS2WEISS()
 {
-    ereignis = TasterStart;
-    
+    ereignis = TasterModPlus;
 }
-bool Trans_Bereit_Einfahren::guard()
+
+bool Trans_LICHT_AUS2WEISS::guard()
 {
-   
     return true;
 }
-bool Trans_Bereit_Einfahren::action()
+
+bool Trans_LICHT_AUS2WEISS::action()
 {
-    
     return true;
 }
-Events Trans_Bereit_Einfahren::getEvent()
+
+Events Trans_LICHT_AUS2WEISS::getEvent()
 {
     return ereignis;
 }
-bool Trans_Bereit_Einfahren::decision()
+
+bool Trans_LICHT_AUS2WEISS::decision()
 {
     return true;
 }
 
-// default destructor
-Trans_Bereit_Einfahren::~Trans_Bereit_Einfahren()
+Trans_LICHT_AUS2WEISS::~Trans_LICHT_AUS2WEISS()
 {
-
 }
 
 
 //=============================================================================
-// Zustandsübergangsklasse Trans_Einfahren_Heizen
+// Zustandsübergangsklasse Trans_WEISS2ROT
 //=============================================================================
 
-// default constructor
-Trans_Einfahren_Heizen::Trans_Einfahren_Heizen()
+Trans_WEISS2ROT::Trans_WEISS2ROT()
 {
-    ereignis = EndschalterDrinnen;
-    
+    ereignis = Tick;
 }
-bool Trans_Einfahren_Heizen::guard()
+
+bool Trans_WEISS2ROT::guard()
 {
-   
     return true;
 }
-bool Trans_Einfahren_Heizen::action()
+
+bool Trans_WEISS2ROT::action()
 {
-    
     return true;
 }
-Events Trans_Einfahren_Heizen::getEvent()
+
+Events Trans_WEISS2ROT::getEvent()
 {
     return ereignis;
 }
-bool Trans_Einfahren_Heizen::decision()
+
+bool Trans_WEISS2ROT::decision()
 {
     return true;
 }
 
-// default destructor
-Trans_Einfahren_Heizen::~Trans_Einfahren_Heizen()
+Trans_WEISS2ROT::~Trans_WEISS2ROT()
 {
-
 }
 
 
 //=============================================================================
-// Zustandsübergangsklasse Trans_Heizen_Ausfahren
+// Zustandsübergangsklasse Trans_ROT2GRUEN
 //=============================================================================
 
-// default constructor
-Trans_Heizen_Ausfahren::Trans_Heizen_Ausfahren()
+Trans_ROT2GRUEN::Trans_ROT2GRUEN()
 {
-    ereignis = TasterStopp;
-    
+    ereignis = Tick;
 }
-bool Trans_Heizen_Ausfahren::guard()
+
+bool Trans_ROT2GRUEN::guard()
 {
-   
     return true;
 }
-bool Trans_Heizen_Ausfahren::action()
+
+bool Trans_ROT2GRUEN::action()
 {
-    
     return true;
 }
-Events Trans_Heizen_Ausfahren::getEvent()
+
+Events Trans_ROT2GRUEN::getEvent()
 {
     return ereignis;
 }
-bool Trans_Heizen_Ausfahren::decision()
+
+bool Trans_ROT2GRUEN::decision()
 {
     return true;
 }
 
-// default destructor
-Trans_Heizen_Ausfahren::~Trans_Heizen_Ausfahren()
+Trans_ROT2GRUEN::~Trans_ROT2GRUEN()
 {
-
 }
 
 
 //=============================================================================
-// Zustandsübergangsklasse Trans_Ausfahren_Bereit
+// Zustandsübergangsklasse Trans_GRUEN2BLAU
 //=============================================================================
 
-// default constructor
-Trans_Ausfahren_Bereit::Trans_Ausfahren_Bereit()
+Trans_GRUEN2BLAU::Trans_GRUEN2BLAU()
 {
-    ereignis = EndschalterDraussen;
-    
+    ereignis = Tick;
 }
-bool Trans_Ausfahren_Bereit::guard()
+
+bool Trans_GRUEN2BLAU::guard()
 {
-   
     return true;
 }
-bool Trans_Ausfahren_Bereit::action()
+
+bool Trans_GRUEN2BLAU::action()
 {
-    
     return true;
 }
-Events Trans_Ausfahren_Bereit::getEvent()
+
+Events Trans_GRUEN2BLAU::getEvent()
 {
     return ereignis;
 }
-bool Trans_Ausfahren_Bereit::decision()
+
+bool Trans_GRUEN2BLAU::decision()
 {
     return true;
 }
 
-// default destructor
-Trans_Ausfahren_Bereit::~Trans_Ausfahren_Bereit()
+Trans_GRUEN2BLAU::~Trans_GRUEN2BLAU()
 {
+}
 
+
+//=============================================================================
+// Zustandsübergangsklasse Trans_BLAU2VERLAUF
+//=============================================================================
+
+Trans_BLAU2VERLAUF::Trans_BLAU2VERLAUF()
+{
+    ereignis = Tick;
+}
+
+bool Trans_BLAU2VERLAUF::guard()
+{
+    return true;
+}
+
+bool Trans_BLAU2VERLAUF::action()
+{
+    return true;
+}
+
+Events Trans_BLAU2VERLAUF::getEvent()
+{
+    return ereignis;
+}
+
+bool Trans_BLAU2VERLAUF::decision()
+{
+    return true;
+}
+
+Trans_BLAU2VERLAUF::~Trans_BLAU2VERLAUF()
+{
+}
+
+
+//=============================================================================
+// Zustandsübergangsklasse Trans_VERLAUF2LICHT_AUS
+//=============================================================================
+
+Trans_VERLAUF2LICHT_AUS::Trans_VERLAUF2LICHT_AUS()
+{
+    ereignis = Tick;
+}
+
+bool Trans_VERLAUF2LICHT_AUS::guard()
+{
+    return true;
+}
+
+bool Trans_VERLAUF2LICHT_AUS::action()
+{
+    return true;
+}
+
+Events Trans_VERLAUF2LICHT_AUS::getEvent()
+{
+    return ereignis;
+}
+
+bool Trans_VERLAUF2LICHT_AUS::decision()
+{
+    return true;
+}
+
+Trans_VERLAUF2LICHT_AUS::~Trans_VERLAUF2LICHT_AUS()
+{
+}
+
+
+//=============================================================================
+// Zustandsübergangsklasse Trans_BLAU2LICHT_AUS
+//=============================================================================
+
+Trans_BLAU2LICHT_AUS::Trans_BLAU2LICHT_AUS()
+{
+    ereignis = TasterModPlus;
+}
+
+bool Trans_BLAU2LICHT_AUS::guard()
+{
+    return true;
+}
+
+bool Trans_BLAU2LICHT_AUS::action()
+{
+    return true;
+}
+
+Events Trans_BLAU2LICHT_AUS::getEvent()
+{
+    return ereignis;
+}
+
+bool Trans_BLAU2LICHT_AUS::decision()
+{
+    return true;
+}
+
+Trans_BLAU2LICHT_AUS::~Trans_BLAU2LICHT_AUS()
+{
+}
+
+
+//=============================================================================
+// Zustandsübergangsklasse Trans_GRUEN2LICHT_AUS
+//=============================================================================
+
+Trans_GRUEN2LICHT_AUS::Trans_GRUEN2LICHT_AUS()
+{
+    ereignis = TasterModPlus;
+}
+
+bool Trans_GRUEN2LICHT_AUS::guard()
+{
+    return true;
+}
+
+bool Trans_GRUEN2LICHT_AUS::action()
+{
+    return true;
+}
+
+Events Trans_GRUEN2LICHT_AUS::getEvent()
+{
+    return ereignis;
+}
+
+bool Trans_GRUEN2LICHT_AUS::decision()
+{
+    return true;
+}
+
+Trans_GRUEN2LICHT_AUS::~Trans_GRUEN2LICHT_AUS()
+{
+}
+
+
+//=============================================================================
+// Zustandsübergangsklasse Trans_ROT2LICHT_AUS
+//=============================================================================
+
+Trans_ROT2LICHT_AUS::Trans_ROT2LICHT_AUS()
+{
+    ereignis = TasterModPlus;
+}
+
+bool Trans_ROT2LICHT_AUS::guard()
+{
+    return true;
+}
+
+bool Trans_ROT2LICHT_AUS::action()
+{
+    return true;
+}
+
+Events Trans_ROT2LICHT_AUS::getEvent()
+{
+    return ereignis;
+}
+
+bool Trans_ROT2LICHT_AUS::decision()
+{
+    return true;
+}
+
+Trans_ROT2LICHT_AUS::~Trans_ROT2LICHT_AUS()
+{
+}
+
+
+//=============================================================================
+// Zustandsübergangsklasse Trans_WEISS2LICHT_AUS
+//=============================================================================
+
+Trans_WEISS2LICHT_AUS::Trans_WEISS2LICHT_AUS()
+{
+    ereignis = TasterModPlus;
+}
+
+bool Trans_WEISS2LICHT_AUS::guard()
+{
+    return true;
+}
+
+bool Trans_WEISS2LICHT_AUS::action()
+{
+    return true;
+}
+
+Events Trans_WEISS2LICHT_AUS::getEvent()
+{
+    return ereignis;
+}
+
+bool Trans_WEISS2LICHT_AUS::decision()
+{
+    return true;
+}
+
+Trans_WEISS2LICHT_AUS::~Trans_WEISS2LICHT_AUS()
+{
 }
 
 
