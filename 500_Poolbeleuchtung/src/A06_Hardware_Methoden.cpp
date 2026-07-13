@@ -197,8 +197,6 @@ void Timers::TIM7_stop()
 //=============================================================================
 // Sensor
 //=============================================================================
-namespace Sensor
-{
     void Sensor::init_Lichtsensor(void)
     {
         pinMode(LICHTSENSOR, INPUT);
@@ -246,4 +244,4 @@ namespace Sensor
         int Temp_Raw = (Temp_MSB << 8) | Temp_LSB; // MSB und LSB zusammenfügen
         return -45 + (175 * Temp_Raw / 65535); // Temperatur in °C berechnen
     }
-}
+
