@@ -88,7 +88,7 @@ Trans_LICHT_AUS2WEISS::~Trans_LICHT_AUS2WEISS()
 
 Trans_WEISS2ROT::Trans_WEISS2ROT()
 {
-    ereignis = Tick;
+    ereignis = TasterModPlus;
 }
 
 bool Trans_WEISS2ROT::guard()
@@ -122,7 +122,7 @@ Trans_WEISS2ROT::~Trans_WEISS2ROT()
 
 Trans_ROT2GRUEN::Trans_ROT2GRUEN()
 {
-    ereignis = Tick;
+    ereignis = TasterModPlus;
 }
 
 bool Trans_ROT2GRUEN::guard()
@@ -156,7 +156,7 @@ Trans_ROT2GRUEN::~Trans_ROT2GRUEN()
 
 Trans_GRUEN2BLAU::Trans_GRUEN2BLAU()
 {
-    ereignis = Tick;
+    ereignis = TasterModPlus;
 }
 
 bool Trans_GRUEN2BLAU::guard()
@@ -190,7 +190,7 @@ Trans_GRUEN2BLAU::~Trans_GRUEN2BLAU()
 
 Trans_BLAU2VERLAUF::Trans_BLAU2VERLAUF()
 {
-    ereignis = Tick;
+    ereignis = TasterModPlus;
 }
 
 bool Trans_BLAU2VERLAUF::guard()
@@ -224,12 +224,19 @@ Trans_BLAU2VERLAUF::~Trans_BLAU2VERLAUF()
 
 Trans_VERLAUF2LICHT_AUS::Trans_VERLAUF2LICHT_AUS()
 {
-    ereignis = Tick;
+    ereignis = NoEvent;
 }
 
 bool Trans_VERLAUF2LICHT_AUS::guard()
 {
-    return true;
+    if (Sensor::istHell() == true)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 bool Trans_VERLAUF2LICHT_AUS::action()
@@ -258,12 +265,19 @@ Trans_VERLAUF2LICHT_AUS::~Trans_VERLAUF2LICHT_AUS()
 
 Trans_BLAU2LICHT_AUS::Trans_BLAU2LICHT_AUS()
 {
-    ereignis = TasterModPlus;
+    ereignis = NoEvent;
 }
 
 bool Trans_BLAU2LICHT_AUS::guard()
 {
-    return true;
+    if (Sensor::istHell() == true)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 bool Trans_BLAU2LICHT_AUS::action()
@@ -292,12 +306,19 @@ Trans_BLAU2LICHT_AUS::~Trans_BLAU2LICHT_AUS()
 
 Trans_GRUEN2LICHT_AUS::Trans_GRUEN2LICHT_AUS()
 {
-    ereignis = TasterModPlus;
+    ereignis = NoEvent;
 }
 
 bool Trans_GRUEN2LICHT_AUS::guard()
 {
-    return true;
+    if (Sensor::istHell() == true)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 bool Trans_GRUEN2LICHT_AUS::action()
@@ -326,12 +347,19 @@ Trans_GRUEN2LICHT_AUS::~Trans_GRUEN2LICHT_AUS()
 
 Trans_ROT2LICHT_AUS::Trans_ROT2LICHT_AUS()
 {
-    ereignis = TasterModPlus;
+    ereignis = NoEvent;
 }
 
 bool Trans_ROT2LICHT_AUS::guard()
 {
-    return true;
+    if (Sensor::istHell() == true)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 bool Trans_ROT2LICHT_AUS::action()
@@ -360,12 +388,19 @@ Trans_ROT2LICHT_AUS::~Trans_ROT2LICHT_AUS()
 
 Trans_WEISS2LICHT_AUS::Trans_WEISS2LICHT_AUS()
 {
-    ereignis = TasterModPlus;
+    ereignis = NoEvent;
 }
 
 bool Trans_WEISS2LICHT_AUS::guard()
 {
-    return true;
+    if (Sensor::istHell() == true)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 bool Trans_WEISS2LICHT_AUS::action()
