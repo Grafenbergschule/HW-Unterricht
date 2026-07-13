@@ -22,6 +22,7 @@ namespace Display{
     void init();
     void locate(int, int);
     void print(const char*, ...);
+    void Display::lcdAusgWasserT_Modus(); 
 }
 
 

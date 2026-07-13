@@ -10,8 +10,7 @@
 #include "A05_Hardware_Methoden.h"
 #include "A04_Hardware_Definitionen.h"
 #include <Arduino.h>
-//#include "A18_LiquidCrystal_I2C.h"
-#include <LiquidCrystal_PCF8574.h>
+#include "A18_LiquidCrystal_I2C.h"
 #include "A14_Variable_Global.h" // für globalen Zugriff auf den Automaten derAutomat, speziell für isr
 
 #include <cstdio>
@@ -86,8 +85,7 @@ void Display::print(const char *format, ...)
 
 void Display::lcdAusgWasserT_Modus()
 {
-    Display::print("Wasser: " + Sensor::read_Temperatursensor() + "°C");
-    Display::
+    Display::print("Wasser: %d C", Sensor::read_Temperatursensor());
 }
 
 //=============================================================================
@@ -107,6 +105,7 @@ void Seriell::print(const char* format, ...)
     va_list args;
     va_start(args, format);
     Serial.vprintf(format, args);
+    va_end(args);
     
 
 
@@ -119,12 +118,7 @@ void Seriell::print(const char* format, ...)
 void ExtInterruptPins::init_ModPlus()
 {
     pinMode(T_MOD_PLUS,INPUT_PULLDOWN);
-    attachInterrupt(digitalPinToInterrupt(T_MOD_PLUS),isr_ModPlus,RISING);
-}
-
-void ExtInterruptPins::isr_ModPlus(void)
-{
-    derAutomat.sendEvent(TasterModPlus);
+    attachInterrupt(digitalPinToInterrupt(T_MOD_PLUS),[](){ derAutomat.sendEvent(TasterModPlus); },RISING);
 }
 
 //=============================================================================
