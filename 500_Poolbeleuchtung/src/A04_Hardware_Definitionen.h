@@ -16,7 +16,7 @@
 
 namespace ExtInterruptPins{
 
-    #define T_MOD_PLUS PB0
+    #define T_MOD_PLUS PC13
 }
 
 namespace LEDs

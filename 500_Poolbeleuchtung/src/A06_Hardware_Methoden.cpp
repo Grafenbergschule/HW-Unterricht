@@ -95,7 +95,7 @@ void Display::lcdAusgWasserT_Modus()
 void Seriell::init(void)
 {
     
-    Serial.begin(9600);
+    Serial.begin(115200);
     
 }
 
@@ -117,7 +117,7 @@ void Seriell::print(const char* format, ...)
 
 void ExtInterruptPins::init_ModPlus()
 {
-    pinMode(T_MOD_PLUS,INPUT_PULLDOWN);
+    pinMode(T_MOD_PLUS,INPUT);
     attachInterrupt(digitalPinToInterrupt(T_MOD_PLUS),[](){ derAutomat.sendEvent(TasterModPlus); },RISING);
 }
 
