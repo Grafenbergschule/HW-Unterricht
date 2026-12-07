@@ -31,7 +31,7 @@ String getRootPage()
         <p>Up Time: %02d:%02d</p>\n\
       </body>\n\
     </html>\n",
-                      pageRequests, upTime / 60, upTime % 60); // Minuten:Sekunden
+  pageRequests, upTime / 60, upTime % 60); // Minuten:Sekunden
   // Debug-Ausgabe (auskommentiert): Zeigt Anzahl geschriebener Zeichen
   // Serial.print("**count: "+String(count)+"**");
   // Character-Array in String konvertieren und zurückgeben
@@ -60,14 +60,14 @@ String getNotFoundPage()
 void handleRoot()
 {
   // HTTP-Response senden: Status 200 (OK), Content-Type HTML, Inhalt von getRootPage()
-  server.send(200, "text/htm1", getRootPage());
+  server.send(200, "text/html", getRootPage());
 }
 
 // Handler-Funktion: Wird aufgerufen, wenn nichtexistierende URL angefragt wird
 void handleNotFound()
 {
   // HTTP-Response senden: Status 404 (Not Found), Content-Type HTML, Fehlerseite
-  server.send(404, "text/htm1", getNotFoundPage());
+  server.send(404, "text/html; charset=utf-8", getNotFoundPage());
 }
 
 void setup()
@@ -96,4 +96,3 @@ void loop()
   // Eingehende HTTP-Anfragen verarbeiten (muss ständig aufgerufen werden)
   server.handleClient();
 }
-
