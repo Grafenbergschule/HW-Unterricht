@@ -265,19 +265,11 @@ Trans_VERLAUF2LICHT_AUS::~Trans_VERLAUF2LICHT_AUS()
 
 Trans_BLAU2LICHT_AUS::Trans_BLAU2LICHT_AUS()
 {
-    ereignis = NoEvent;
+    ereignis = Hell;
 }
 
 bool Trans_BLAU2LICHT_AUS::guard()
 {
-    if (Sensor::istHell() == true)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
 }
 
 bool Trans_BLAU2LICHT_AUS::action()
@@ -306,19 +298,11 @@ Trans_BLAU2LICHT_AUS::~Trans_BLAU2LICHT_AUS()
 
 Trans_GRUEN2LICHT_AUS::Trans_GRUEN2LICHT_AUS()
 {
-    ereignis = NoEvent;
+    ereignis = Hell;
 }
 
 bool Trans_GRUEN2LICHT_AUS::guard()
 {
-    if (Sensor::istHell() == true)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
 }
 
 bool Trans_GRUEN2LICHT_AUS::action()
@@ -347,19 +331,11 @@ Trans_GRUEN2LICHT_AUS::~Trans_GRUEN2LICHT_AUS()
 
 Trans_ROT2LICHT_AUS::Trans_ROT2LICHT_AUS()
 {
-    ereignis = NoEvent;
+    ereignis = Hell;
 }
 
 bool Trans_ROT2LICHT_AUS::guard()
 {
-    if (Sensor::istHell() == true)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
 }
 
 bool Trans_ROT2LICHT_AUS::action()
@@ -388,19 +364,11 @@ Trans_ROT2LICHT_AUS::~Trans_ROT2LICHT_AUS()
 
 Trans_WEISS2LICHT_AUS::Trans_WEISS2LICHT_AUS()
 {
-    ereignis = NoEvent;
+    ereignis = Hell;
 }
 
 bool Trans_WEISS2LICHT_AUS::guard()
 {
-    if (Sensor::istHell() == true)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
 }
 
 bool Trans_WEISS2LICHT_AUS::action()

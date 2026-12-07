@@ -25,6 +25,8 @@ void StateInitialisierung::entryAction(){
     ExtInterruptPins::init_ModPlus(); 
     LEDs::init(); // LEDs initialisieren 
     Display::init(); // Display initialisieren
+
+    derAutomat.sendEvent(NoEvent); 
 }
 
 void StateInitialisierung::exitAction()
@@ -33,6 +35,7 @@ void StateInitialisierung::exitAction()
 
 void StateInitialisierung::doAction()
 {
+    Seriell::print("Zustand INITIALISIERUNG\n");
 }
 
 std::string StateInitialisierung::getNameOfState()
@@ -56,7 +59,6 @@ StateInitialisierung::~StateInitialisierung()
 //=============================================================================
 void StateLICHT_AUS::entryAction()
 {
-    
 }
 
 void StateLICHT_AUS::exitAction()
@@ -65,6 +67,7 @@ void StateLICHT_AUS::exitAction()
 
 void StateLICHT_AUS::doAction()
 {
+    Seriell::print("Zustand LICHT_AUS\n");
 }
 
 StateLICHT_AUS::StateLICHT_AUS()
@@ -95,6 +98,8 @@ void StateVERLAUF::exitAction()
 
 void StateVERLAUF::doAction()
 {
+    Sensor::istHell();
+    Seriell::print("Zustand VERLAUF\n");
 }
 
 StateVERLAUF::StateVERLAUF()
@@ -125,6 +130,8 @@ void StateBLAU::exitAction()
 
 void StateBLAU::doAction()
 {
+    Sensor::istHell();
+    Seriell::print("Zustand BLAU\n");
 }
 
 StateBLAU::StateBLAU()
@@ -155,6 +162,8 @@ void StateGRUEN::exitAction()
 
 void StateGRUEN::doAction()
 {
+    Sensor::istHell();
+    Seriell::print("Zustand GRUEN\n");
 }
 
 StateGRUEN::StateGRUEN()
@@ -185,6 +194,8 @@ void StateROT::exitAction()
 
 void StateROT::doAction()
 {
+    Sensor::istHell();
+    Seriell::print("Zustand ROT\n");
 }
 
 StateROT::StateROT()
@@ -215,6 +226,8 @@ void StateWEISS::exitAction()
 
 void StateWEISS::doAction()
 {
+    Sensor::istHell();
+    Seriell::print("Zustand WEISS\n");
 }
 
 StateWEISS::StateWEISS()

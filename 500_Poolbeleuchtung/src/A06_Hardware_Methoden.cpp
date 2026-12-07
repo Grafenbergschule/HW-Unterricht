@@ -118,7 +118,7 @@ void Seriell::print(const char* format, ...)
 void ExtInterruptPins::init_ModPlus()
 {
     pinMode(T_MOD_PLUS,INPUT);
-    attachInterrupt(digitalPinToInterrupt(T_MOD_PLUS),[](){ derAutomat.sendEvent(TasterModPlus); },RISING);
+    attachInterrupt(digitalPinToInterrupt(T_MOD_PLUS),[](){ derAutomat.sendEvent(TasterModPlus); },FALLING);
 }
 
 //=============================================================================
@@ -203,12 +203,19 @@ void Timers::TIM7_stop()
 
         if (voltage < 0.25)
         {
-            return true; // hell
+            derAutomat.sendEvent(Hell); // Event Hell an den Automaten senden
         }
         else
         {
-            return false; // false
+            derAutomat.sendEvent(NoEvent); // Event NoEvent an den Automaten senden
         }
+    }
+    double Sensor::Lichtsensor_messen(void)
+    {
+        int sensorValue = analogRead(LICHTSENSOR);
+        float voltage = (sensorValue/4095) * 3.3; 
+
+        return voltage;
     }
 
     void Sensor::init_Temperatursensor(void)

@@ -58,6 +58,7 @@ namespace Sensor
 {
     void init_Lichtsensor(void);
     bool istHell(void);
+    double Lichtsensor_messen(void);
 
     void init_Temperatursensor(void);
     int read_Temperatursensor(void); // returns temperature in °C as an integer
