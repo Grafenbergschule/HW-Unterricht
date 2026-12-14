@@ -30,9 +30,10 @@ String getRootPage()
         <h1>Hello from Nucleo-System</h1>\n\
         <p>Page requests: %d</p>\n\
         <p>Up Time: %02d:%02d</p>\n\
+        <p>Button Event: %d</p>\n\
       </body>\n\
     </html>\n",
-  pageRequests, upTime / 60, upTime % 60); // Minuten:Sekunden
+  pageRequests, upTime / 60, upTime % 60, buttonEvent); // Minuten:Sekunden
   // Debug-Ausgabe (auskommentiert): Zeigt Anzahl geschriebener Zeichen
   // Serial.print("**count: "+String(count)+"**");
   // Character-Array in String konvertieren und zurückgeben
@@ -57,11 +58,25 @@ String getNotFoundPage()
   return page;
 }
 
+// Funktion: JavaScript-Code für automatisches Neuladen der Seite generieren
+String getJavaScript() {
+  // JavaScript das die Seite alle 5 Sekunden (5000ms) automatisch aktualisiert
+  String script = "\
+<script>\n\
+function timedRefresh(timeoutPeriod) {\n\
+  setTimeout(\"location.reload(true);\", timeoutPeriod);\n\
+}\n\
+timedRefresh(5000);\n\
+</script>";
+  return script;
+}
+
 // Handler-Funktion: Wird aufgerufen, wenn Root-URL "/" angefragt wird
 void handleRoot()
 {
   // HTTP-Response senden: Status 200 (OK), Content-Type HTML, Inhalt von getRootPage()
   server.send(200, "text/html", getRootPage());
+  getJavaScript(); // JavaScript für automatisches Neuladen der Seite hinzufügen
 }
 
 // Handler-Funktion: Wird aufgerufen, wenn nichtexistierende URL angefragt wird
@@ -107,7 +122,6 @@ void loop()
 {
   noInterrupts();
   bool wasPressed = buttonEvent;
-  buttonEvent = false;
   interrupts();
 
   if (wasPressed)
@@ -116,10 +130,11 @@ void loop()
   }
 
   // Eingehende HTTP-Anfragen verarbeiten (muss ständig aufgerufen werden)
-  //server.handleClient();
+  server.handleClient();
 
   // Analogwert von PA0 lesen
   int analogValue = analogRead(PA0);
   // Analogwert auf Serial Monitor ausgeben
-  Serial.println(analogValue);
+  //Serial.println(analogValue);
+  Serial.println(buttonEvent);
 }
