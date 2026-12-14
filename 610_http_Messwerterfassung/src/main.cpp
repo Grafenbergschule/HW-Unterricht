@@ -7,6 +7,7 @@
 // Webserver-Objekt erstellen, lauscht auf Port 80 (Standard НТТР-Port)
 ESP8266_AT_WebServer server(80);
 volatile bool buttonEvent = false;
+volatile float voltage = 0.0;
 
 // Funktion: JavaScript-Code für automatisches Neuladen der Seite generieren
 String getJavaScript() {
@@ -14,7 +15,7 @@ String getJavaScript() {
   String script = "\
 <script>\n\
 function timedRefresh(timeoutPeriod) {\n\
-  setTimeout(\"location.reload(true);\", timeoutPeriod);\n\
+  setTimeout(function () { window.location.reload(); }, timeoutPeriod);\n\
 }\n\
 timedRefresh(5000);\n\
 </script>";
@@ -44,9 +45,10 @@ String getRootPage()
         <p>Page requests: %d</p>\n\
         <p>Up Time: %02d:%02d</p>\n\
         <p>Button Event: %d</p>\n\
+        <p>Voltage: %.2f V</p>\n\
       </body>\n\
     </html>\n",
-  pageRequests, upTime / 60, upTime % 60, buttonEvent); // Minuten:Sekunden
+  pageRequests, upTime / 60, upTime % 60, buttonEvent, voltage); // Minuten:Sekunden
   // Debug-Ausgabe (auskommentiert): Zeigt Anzahl geschriebener Zeichen
   // Serial.print("**count: "+String(count)+"**");
   // Character-Array in String konvertieren und zurückgeben
@@ -74,9 +76,9 @@ String getNotFoundPage()
 // Handler-Funktion: Wird aufgerufen, wenn Root-URL "/" angefragt wird
 void handleRoot()
 {
-  // HTTP-Response senden: Status 200 (OK), Content-Type HTML, Inhalt von getRootPage()
-  server.send(200, "text/html", getRootPage());
-  getJavaScript(); // JavaScript für automatisches Neuladen der Seite hinzufügen
+  String page = getRootPage();
+  page.replace("</body>", getJavaScript() + "</body>");
+  server.send(200, "text/html", page);
 }
 
 // Handler-Funktion: Wird aufgerufen, wenn nichtexistierende URL angefragt wird
@@ -118,6 +120,13 @@ void setup()
   attachInterrupt(digitalPinToInterrupt(PB0), buttonStateChanged, CHANGE);
 }
 
+float calculateVoltage()
+{
+  int analogValue = analogRead(PA0); // Read the analog value from PA0
+  float voltage = (analogValue / 4095.0) * 3.3; // Convert to voltage (assuming 12-bit ADC and 3.3V reference)
+  return voltage;
+}
+
 void loop()
 {
   noInterrupts();
@@ -134,8 +143,7 @@ void loop()
   // Eingehende HTTP-Anfragen verarbeiten (muss ständig aufgerufen werden)
   server.handleClient();
 
-  // Analogwert von PA0 lesen
-  int analogValue = analogRead(PA0);
   // Analogwert auf Serial Monitor ausgeben
-  //Serial.println(analogValue);
+  voltage = calculateVoltage();
+  Serial.println(voltage);
 }
