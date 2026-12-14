@@ -8,6 +8,19 @@
 ESP8266_AT_WebServer server(80);
 volatile bool buttonEvent = false;
 
+// Funktion: JavaScript-Code für automatisches Neuladen der Seite generieren
+String getJavaScript() {
+  // JavaScript das die Seite alle 5 Sekunden (5000ms) automatisch aktualisiert
+  String script = "\
+<script>\n\
+function timedRefresh(timeoutPeriod) {\n\
+  setTimeout(\"location.reload(true);\", timeoutPeriod);\n\
+}\n\
+timedRefresh(5000);\n\
+</script>";
+  return script;
+}
+
 // Funktion: HTML-Code für die Hauptseite generieren
 String getRootPage()
 {
@@ -58,19 +71,6 @@ String getNotFoundPage()
   return page;
 }
 
-// Funktion: JavaScript-Code für automatisches Neuladen der Seite generieren
-String getJavaScript() {
-  // JavaScript das die Seite alle 5 Sekunden (5000ms) automatisch aktualisiert
-  String script = "\
-<script>\n\
-function timedRefresh(timeoutPeriod) {\n\
-  setTimeout(\"location.reload(true);\", timeoutPeriod);\n\
-}\n\
-timedRefresh(5000);\n\
-</script>";
-  return script;
-}
-
 // Handler-Funktion: Wird aufgerufen, wenn Root-URL "/" angefragt wird
 void handleRoot()
 {
@@ -86,9 +86,9 @@ void handleNotFound()
   server.send(404, "text/html; charset=utf-8", getNotFoundPage());
 }
 
-void buttonPressed()
+void buttonStateChanged()
 {
-  buttonEvent = true;
+  buttonEvent = digitalRead(PB0) == HIGH;
 }
 
 void setup()
@@ -115,18 +115,20 @@ void setup()
   analogReadResolution(12); // Set ADC resolution to 12 bits
 
   pinMode(PB0, INPUT_PULLDOWN); // Button wired between PB0 and 3.3 V
-  attachInterrupt(digitalPinToInterrupt(PB0), buttonPressed, RISING);
+  attachInterrupt(digitalPinToInterrupt(PB0), buttonStateChanged, CHANGE);
 }
 
 void loop()
 {
   noInterrupts();
-  bool wasPressed = buttonEvent;
+  bool currentButtonEvent = buttonEvent;
   interrupts();
 
-  if (wasPressed)
+  static bool previousButtonEvent = false;
+  if (currentButtonEvent != previousButtonEvent)
   {
-    Serial.println("Button pressed!");
+    Serial.println(currentButtonEvent ? "Button pressed!" : "Button released!");
+    previousButtonEvent = currentButtonEvent;
   }
 
   // Eingehende HTTP-Anfragen verarbeiten (muss ständig aufgerufen werden)
@@ -136,5 +138,4 @@ void loop()
   int analogValue = analogRead(PA0);
   // Analogwert auf Serial Monitor ausgeben
   //Serial.println(analogValue);
-  Serial.println(buttonEvent);
 }
